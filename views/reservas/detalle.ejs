@@ -1,0 +1,19 @@
+<div class="tarjeta">
+  <h1>Detalle de Reserva #<%= reserva.id %></h1>
+  <p><strong>Estudiante:</strong> <%= reserva.estudiante %></p>
+  <p><strong>Email:</strong> <%= reserva.email %></p>
+  <p><strong>Sala asignada:</strong> <%= reserva.sala %></p>
+  <p><strong>Fecha:</strong> <%= reserva.fecha %></p>
+  <p><strong>Turno:</strong> <%= reserva.turno %></p>
+  <p><strong>Cantidad de personas:</strong> <%= reserva.personas %></p>
+  <p><strong>Estado:</strong> <%= reserva.estado %></p>
+
+  <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px;">
+    <% if (usuario) { %>
+      <a href="/reservas/<%= reserva.id %>/editar" class="btn">Editar</a>
+      <a href="/reservas/<%= reserva.id %>/estado" class="btn" style="background: #0056b3;">Cambiar estado</a>
+      <a href="/reservas/<%= reserva.id %>/eliminar" class="btn" style="background: #b00020;">Eliminar</a>
+    <% } %>
+    <a href="/reservas" class="btn" style="background: #6c757d;">Volver al listado</a>
+  </div>
+</div>

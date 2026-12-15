@@ -1,0 +1,28 @@
+<div class="tarjeta">
+  <h1>Cambiar Estado de Reserva #<%= id %></h1>
+
+  <% if (error) { %>
+    <div style="color: #b00020; margin-bottom: 1rem;">
+      <p><strong><%= error %></strong></p>
+    </div>
+  <% } %>
+
+  <form action="/reservas/<%= id %>/estado" method="POST">
+    <div>
+      <label for="estado">Estado:</label>
+      <select id="estado" name="estado" required>
+        <option value="pendiente" <%= valores.estado === 'pendiente' ? 'selected' : '' %>>pendiente</option>
+        <option value="confirmada" <%= valores.estado === 'confirmada' ? 'selected' : '' %>>confirmada</option>
+      </select>
+    </div>
+
+    <div style="display: flex; gap: 12px; margin-top: 20px; align-items: center;">
+      <button type="submit" class="btn" style="border: none; cursor: pointer;">
+        Guardar estado
+      </button>
+      <a href="/reservas/<%= id %>" class="btn" style="background: #6c757d;">
+        Cancelar
+      </a>
+    </div>
+  </form>
+</div>

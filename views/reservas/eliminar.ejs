@@ -1,0 +1,32 @@
+<div class="tarjeta">
+  <h1>Eliminar Reserva #<%= reserva.id %></h1>
+
+  <% if (error) { %>
+    <div style="color: #b00020; margin-bottom: 1rem;">
+      <p><strong><%= error %></strong></p>
+    </div>
+  <% } %>
+
+  <p style="color: #b00020; font-weight: bold;">
+    Advertencia: Esta acción es permanente y no se puede deshacer.
+  </p>
+
+  <p><strong>ID:</strong> <%= reserva.id %></p>
+  <p><strong>Estudiante:</strong> <%= reserva.estudiante %></p>
+  <p><strong>Sala:</strong> <%= reserva.sala %></p>
+  <p><strong>Fecha:</strong> <%= reserva.fecha %></p>
+  <p><strong>Turno:</strong> <%= reserva.turno %></p>
+
+  <form action="/reservas/<%= reserva.id %>/eliminar" method="POST">
+    <input type="hidden" name="confirmar" value="si" />
+
+    <div style="display: flex; gap: 12px; margin-top: 20px; align-items: center;">
+      <button type="submit" class="btn" style="background: #b00020; border: none; cursor: pointer;">
+        Confirmar eliminación
+      </button>
+      <a href="/reservas/<%= reserva.id %>" class="btn" style="background: #6c757d;">
+        Cancelar
+      </a>
+    </div>
+  </form>
+</div>

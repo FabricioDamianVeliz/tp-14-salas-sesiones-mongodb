@@ -1,0 +1,27 @@
+<div class="tarjeta">
+  <h1>Crear cuenta</h1>
+
+  <% if (error) { %>
+    <p style="color: #b00020; font-weight: bold;"><%= error %></p>
+  <% } %>
+
+  <% if (mensaje) { %>
+    <p style="color: #1b5e20; font-weight: bold;"><%= mensaje %></p>
+    <p><a href="/auth/login" class="btn">Ir a iniciar sesión</a></p>
+  <% } %>
+
+  <form action="/auth/registro" method="POST">
+    <div style="margin-bottom: 12px;">
+      <label for="email">Email:</label><br />
+      <input type="email" id="email" name="email" required maxlength="120" value="<%= email %>" />
+    </div>
+
+    <div style="margin-bottom: 12px;">
+      <label for="clave">Contraseña (mínimo 12 caracteres):</label><br />
+      <input type="password" id="clave" name="clave" required minlength="12" maxlength="72" />
+    </div>
+
+    <button type="submit" class="btn" style="border: none; cursor: pointer;">Registrarme</button>
+    <a href="/auth/login" class="btn" style="background: #6c757d;">Ya tengo cuenta</a>
+  </form>
+</div>

@@ -1,0 +1,73 @@
+<div class="tarjeta">
+  <h1>Editar Reserva #<%= id %></h1>
+
+  <% if (error) { %>
+    <div style="color: #b00020; margin-bottom: 1rem;">
+      <p><strong><%= error %></strong></p>
+      <% if (errores && errores.length > 0) { %>
+        <ul>
+          <% errores.forEach((msg) => { %>
+            <li><%= msg %></li>
+          <% }) %>
+        </ul>
+      <% } %>
+    </div>
+  <% } %>
+
+  <form action="/reservas/<%= id %>/editar" method="POST">
+    <div>
+      <label for="estudiante">Estudiante:</label>
+      <input type="text" id="estudiante" name="estudiante" value="<%= valores.estudiante ?? '' %>" required />
+    </div>
+
+    <div>
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" value="<%= valores.email ?? '' %>" required />
+    </div>
+
+    <div>
+      <label for="sala">Sala:</label>
+      <select id="sala" name="sala" required>
+        <option value="Sala Norte" <%= valores.sala === 'Sala Norte' ? 'selected' : '' %>>Sala Norte</option>
+        <option value="Sala Sur" <%= valores.sala === 'Sala Sur' ? 'selected' : '' %>>Sala Sur</option>
+        <option value="Sala Multimedia" <%= valores.sala === 'Sala Multimedia' ? 'selected' : '' %>>Sala Multimedia</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="fecha">Fecha:</label>
+      <input type="date" id="fecha" name="fecha" value="<%= valores.fecha ?? '' %>" required />
+    </div>
+
+    <div>
+      <label for="turno">Turno:</label>
+      <select id="turno" name="turno" required>
+        <option value="Mañana" <%= valores.turno === 'Mañana' ? 'selected' : '' %>>Mañana</option>
+        <option value="Tarde" <%= valores.turno === 'Tarde' ? 'selected' : '' %>>Tarde</option>
+        <option value="Noche" <%= valores.turno === 'Noche' ? 'selected' : '' %>>Noche</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="personas">Personas (1 a 6):</label>
+      <input type="number" id="personas" name="personas" min="1" max="6" value="<%= valores.personas ?? '' %>" required />
+    </div>
+
+    <div>
+      <label for="estado">Estado:</label>
+      <select id="estado" name="estado" required>
+        <option value="pendiente" <%= valores.estado === 'pendiente' ? 'selected' : '' %>>pendiente</option>
+        <option value="confirmada" <%= valores.estado === 'confirmada' ? 'selected' : '' %>>confirmada</option>
+      </select>
+    </div>
+
+    <div style="display: flex; gap: 12px; margin-top: 20px; align-items: center;">
+      <button type="submit" class="btn" style="border: none; cursor: pointer;">
+        Guardar cambios
+      </button>
+      <a href="/reservas/<%= id %>" class="btn" style="background: #6c757d;">
+        Cancelar
+      </a>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,22 @@
+<div class="tarjeta">
+  <h1>Iniciar sesión</h1>
+
+  <% if (error) { %>
+    <p style="color: #b00020; font-weight: bold;"><%= error %></p>
+  <% } %>
+
+  <form action="/auth/login" method="POST">
+    <div style="margin-bottom: 12px;">
+      <label for="email">Email:</label><br />
+      <input type="email" id="email" name="email" required maxlength="120" value="<%= email %>" />
+    </div>
+
+    <div style="margin-bottom: 12px;">
+      <label for="clave">Contraseña:</label><br />
+      <input type="password" id="clave" name="clave" required minlength="12" maxlength="72" />
+    </div>
+
+    <button type="submit" class="btn" style="border: none; cursor: pointer;">Ingresar</button>
+    <a href="/auth/registro" class="btn" style="background: #6c757d;">Crear cuenta</a>
+  </form>
+</div>
